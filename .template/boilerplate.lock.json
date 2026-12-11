@@ -7,28 +7,32 @@
     "commands": "c56ab92090c654d442439f8dd5c024602321cde3",
     "scripts": "c573891df47742d004bc9c97b8eebeca1241141a",
     "docs": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "cli": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "vscode": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "husky": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "agents-docs": "c573891df47742d004bc9c97b8eebeca1241141a",
+    "cli": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "vscode": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "husky": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "agents-docs": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
     "claude-config": "c56ab92090c654d442439f8dd5c024602321cde3",
-    "tooling": "c573891df47742d004bc9c97b8eebeca1241141a",
+    "tooling": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
     "env-template": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "agent-compatibility": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "codex-config": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "agent-root-config": "c573891df47742d004bc9c97b8eebeca1241141a",
+    "agent-compatibility": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "codex-config": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "agent-root-config": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
     "instructions": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "config-core": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "env-schema": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "worktree-include": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "orca-config": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "playwright-cli-config": "c573891df47742d004bc9c97b8eebeca1241141a",
-    "tests-utils": "c573891df47742d004bc9c97b8eebeca1241141a"
+    "config-core": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "env-schema": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "worktree-include": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "orca-config": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "playwright-cli-config": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "tests-utils": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "oxlint-config": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "edd-workflows": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "pi-adapter": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "pi-config": "cd3de461aba6bc840d3d03532d1565c61be22ec7"
   },
   "syncedComponents": [],
   "ignoreFileSync": {
     ".gitignore": {
-      "lastSyncedSha": "3c8c958c485266512b91153a279a7691af0469f5",
+      "lastSyncedSha": "7f15340f92cb7952c4df421ed2040eba23eb297f",
       "appendedLines": [
         "**/evidence/",
         ".template/claude-md.upstream.sha",
@@ -73,11 +77,21 @@
         "!.context/PBI/",
         ".agents/skills/skill-creator/",
         ".agents/skills/diagram-design/",
-        "!.context/sprint/"
+        "!.context/sprint/",
+        ".pi/*",
+        "!.pi/mcp.json",
+        "!.pi/settings.json",
+        "!.pi/SYSTEM.md",
+        "!.pi/APPEND_SYSTEM.md",
+        "!.pi/extensions/",
+        "!.pi/skills/",
+        "!.pi/prompts/",
+        "!.pi/themes/",
+        ".agents/skills/dbhub/"
       ]
     },
     ".prettierignore": {
-      "lastSyncedSha": "2d65bedc55be87885be51510bc1b977c8aef67c2",
+      "lastSyncedSha": "a4d3bb7e47a1f6c25853369a5f130adaef6f18b3",
       "appendedLines": [
         "api/openapi*",
         "api/.openapi-config.json",
@@ -91,14 +105,21 @@
         "packages/decks/",
         ".backups*/",
         ".scratch/",
-        ".session/"
+        ".session/",
+        ".pi/*",
+        "!.pi/mcp.json",
+        "!.pi/settings.json",
+        "!.pi/extensions/",
+        "!.pi/skills/",
+        "!.pi/prompts/",
+        "!.pi/themes/"
       ]
     }
   },
   "packageJsonSync": {
     "package.json": {
       "scripts": {
-        "lastSyncedSha": "a2437fcbd9d7234155384a0d12bf201a288d2450",
+        "lastSyncedSha": "9c1727d56531d444382526d1fcc33751daaa2ebf",
         "appliedKeys": [
           "env",
           "vars:env:check",
@@ -136,30 +157,62 @@
           "evidence",
           "shared:check",
           "sync",
-          "xray:payload"
+          "xray:payload",
+          "clean",
+          "edd",
+          "installer:manifest:check",
+          "issues:weekly-digest",
+          "lint:cached",
+          "oxlint:check",
+          "repo:gates",
+          "report:oneshot",
+          "report:scrub",
+          "skills:test"
         ],
         "keptKeys": {
           "claude": "dotenv -o -e .env -- claude"
         }
       },
       "devDependencies": {
-        "lastSyncedSha": "a2437fcbd9d7234155384a0d12bf201a288d2450",
+        "lastSyncedSha": "9c1727d56531d444382526d1fcc33751daaa2ebf",
         "appliedKeys": [
           "allure-js-commons",
-          "varlock"
-        ]
+          "varlock",
+          "eslint-plugin-playwright",
+          "oxlint"
+        ],
+        "keptKeys": {
+          "@antfu/eslint-config": "^10.0.0",
+          "@faker-js/faker": "^10.6.0",
+          "@playwright/test": "^1.65.1",
+          "@types/bun": "^1.4.4",
+          "@types/node": "^24.19.2",
+          "allure": "^3.33.0",
+          "allure-js-commons": "^3.14.0",
+          "allure-playwright": "^3.14.0",
+          "eslint": "^10.14.0",
+          "lint-staged": "^17.6.0",
+          "openapi-typescript": "^7.13.0",
+          "prettier": "^3.9.10"
+        }
       },
       "dependencies": {
-        "lastSyncedSha": "a2437fcbd9d7234155384a0d12bf201a288d2450",
-        "appliedKeys": []
+        "lastSyncedSha": "9c1727d56531d444382526d1fcc33751daaa2ebf",
+        "appliedKeys": [],
+        "keptKeys": {
+          "@clack/prompts": "^1.8.1",
+          "@inquirer/prompts": "^8.7.5",
+          "boxen": "^9.0.0",
+          "yaml": "^2.9.1"
+        }
       },
       "lint-staged": {
-        "lastSyncedSha": "a2437fcbd9d7234155384a0d12bf201a288d2450",
+        "lastSyncedSha": "9c1727d56531d444382526d1fcc33751daaa2ebf",
         "appliedKeys": []
       }
     }
   },
   "cliVersion": "8.5",
-  "lastSyncedAt": "2026-11-01T17:44:19.270Z",
+  "lastSyncedAt": "2026-12-10T22:54:49.561Z",
   "variableSystemVersion": 1
 }

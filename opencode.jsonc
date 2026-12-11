@@ -4,7 +4,7 @@
   // OpenCode to read. Every server that needs .env values starts through the
   // .env loader:
   //
-  //   bunx --no-install varlock run --no-redact-stdout --inject vars --filter A,B -- <server>
+  //   bun x --no-install varlock run --no-redact-stdout --inject vars --filter A,B -- <server>
   //
   // which reads the varlock schema plus .env / .env.local (or the secret manager
   // the schema names) from the project root at spawn time and hands the server
@@ -46,7 +46,8 @@
     "context7": {
       "type": "local",
       "command": [
-        "bunx",
+        "bun",
+        "x",
         "-y",
         "@upstash/context7-mcp@4.0.3"
       ],
@@ -58,7 +59,8 @@
     "slack-aurora": {
       "type": "local",
       "command": [
-        "bunx",
+        "bun",
+        "x",
         "--no-install",
         "varlock",
         "run",
@@ -89,7 +91,8 @@
     "dbhub": {
       "type": "local",
       "command": [
-        "bunx",
+        "bun",
+        "x",
         "--no-install",
         "varlock",
         "run",
@@ -102,7 +105,7 @@
         "bun",
         "x",
         "-y",
-        "@bytebase/dbhub@1.2.1",
+        "@bytebase/dbhub@2.1.0",
         "--config",
         "dbhub.toml"
       ],
@@ -118,7 +121,8 @@
     "openapi": {
       "type": "local",
       "command": [
-        "bunx",
+        "bun",
+        "x",
         "--no-install",
         "varlock",
         "run",

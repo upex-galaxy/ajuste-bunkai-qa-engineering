@@ -101,8 +101,8 @@ export class ExamplePage extends UiBase {
     await this.goto();
 
     // Using shared locators (extracted because used in multiple ATCs)
-    await this.emailInput().first().fill(data.email);
-    await this.passwordInput().first().fill(data.password);
+    await this.emailInput().fill(data.email);
+    await this.fillSecret(this.passwordInput(), data.password);
     await this.submitButton().click();
 
     // TODO: Update assertion for your success condition
@@ -124,8 +124,8 @@ export class ExamplePage extends UiBase {
     await this.goto();
 
     // Using shared locators
-    await this.emailInput().first().fill(email);
-    await this.passwordInput().first().fill(password);
+    await this.emailInput().fill(email);
+    await this.fillSecret(this.passwordInput(), password);
     await this.submitButton().click();
 
     // Using data-testid string option with fallbacks
@@ -134,6 +134,6 @@ export class ExamplePage extends UiBase {
       .or(this.page.locator('.error-message'))
       .or(this.page.locator('[role="alert"]'));
 
-    await expect(errorMessage.first()).toBeVisible({ timeout: 5000 });
+    await expect(errorMessage).toBeVisible({ timeout: 5000 });
   }
 }

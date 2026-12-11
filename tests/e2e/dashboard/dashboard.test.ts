@@ -21,7 +21,8 @@ test.describe('UPEX-200: Dashboard', { tag: ['@critical'] }, () => {
    * This test verifies that the authenticated session from e2e-setup
    * is correctly loaded and allows access to protected pages.
    */
-  test('UPEX-200: should load dashboard with authenticated session', async ({ page }) => {
+  test('UPEX-200: should load dashboard with authenticated session', async ({ test: fixture }) => {
+    const page = fixture.page;
     // Navigate to home/dashboard - should work because we're authenticated
     await page.goto('/');
 

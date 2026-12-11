@@ -81,7 +81,8 @@ export class ExampleSteps extends TestContext {
    *
    * Combines login + navigation into a reusable precondition chain.
    */
-  async navigateAsAuthenticatedUser(path: string, email: string, password: string) {
+  async navigateAsAuthenticatedUser(args: { path: string, email: string, password: string }) {
+    const { path, email, password } = args;
     if (!this._page || !this._request) {
       throw new Error(
         'Page and Request context must be set. Pass { page, request } in constructor options.',

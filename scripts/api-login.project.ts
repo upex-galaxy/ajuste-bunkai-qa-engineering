@@ -72,24 +72,38 @@ export function buildAuthPayload(
   password: string,
   _context: ApiLoginContext,
 ): Record<string, unknown> {
-  return { email, password };
+  // Bunkai TMS headless sign-in (app/api/v1/auth/signin): verifies against the
+  // app's Supabase Auth and mints a PAT in the same round trip. A stable name
+  // keeps the PAT row identifiable in the app's PAT list.
+  return { email, password, pat_name: 'bk-qa-e2e' };
 }
 
 /**
+ * Override the auth endpoint (relative to config.apiUrl). The Bunkai TMS app
+ * owns its auth: POST /api/v1/auth/signin validates against the app's
+ * Supabase Auth. The Dojo central host is NOT the TMS app's identity authority.
+ */
+export const loginEndpoint = '/v1/auth/signin';
+
+/**
  * Extract the token fields from the auth response.
- * Override if your API returns tokens in a different shape.
- *
- * Expected response format (default):
- *   { access_token: string, token_type: string, expires_in: number, refresh_token?: string }
+ * Response shape: { user, session: { access_token, ... }, pat: { token, ... } }.
+ * Prefer the long-lived PAT (minted by the same call); fall back to the
+ * Supabase session access token if the PAT is missing.
  */
 export function extractTokenFromResponse(
   body: Record<string, unknown>,
   _context: ApiLoginContext,
 ): ExtractedToken {
+  const pat = body.pat as { token?: unknown } | undefined;
+  const session = body.session as { access_token?: unknown, expires_at?: unknown } | undefined;
+  const accessToken = String(pat?.token ?? session?.access_token ?? '');
+  const expiresAt = typeof session?.expires_at === 'number' ? session.expires_at : 0;
+  const expiresIn = expiresAt > 0 ? Math.max(expiresAt * 1000 - Date.now(), 0) : 86400;
   return {
-    accessToken: String(body.access_token ?? ''),
-    tokenType: String(body.token_type ?? 'Bearer'),
-    expiresIn: Number(body.expires_in ?? 86400),
-    refreshToken: body.refresh_token ? String(body.refresh_token) : null,
+    accessToken,
+    tokenType: 'Bearer',
+    expiresIn,
+    refreshToken: null,
   };
 }

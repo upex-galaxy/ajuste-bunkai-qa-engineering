@@ -29,10 +29,25 @@
     "type": "array",
     "name": "Agent Sessions"
   },
+  "ai_effort": {
+    "id": "customfield_10212",
+    "type": "option",
+    "name": "AI Effort",
+    "options": {
+      "high": "10253",
+      "low": "10251",
+      "medium": "10252"
+    }
+  },
   "approver_groups": {
     "id": "customfield_10163",
     "type": "array",
     "name": "Approver groups"
+  },
+  "atlassian_project": {
+    "id": "customfield_10036",
+    "type": "atlas-project",
+    "name": "Atlassian Project"
   },
   "backout_plan": {
     "id": "customfield_10115",
@@ -75,6 +90,11 @@
     "type": "string",
     "name": "DESCRIPCIÓN DEL BUG"
   },
+  "development_token_usage": {
+    "id": "customfield_10213",
+    "type": "number",
+    "name": "Development Token Usage (K)"
+  },
   "epic_color": {
     "id": "customfield_10013",
     "type": "string",
@@ -113,14 +133,14 @@
     "type": "option",
     "name": "Error Type",
     "options": {
-      "content": "10083",
-      "crash": "10085",
-      "data": "10086",
-      "functional": "10081",
-      "integration": "10087",
-      "performance": "10084",
-      "security": "10088",
-      "visual": "10082"
+      "content": "10071",
+      "crash": "10073",
+      "data": "10074",
+      "functional": "10069",
+      "integration": "10075",
+      "performance": "10072",
+      "security": "10076",
+      "visual": "10070"
     }
   },
   "evidence": {
@@ -148,8 +168,8 @@
     "type": "option",
     "name": "Fix",
     "options": {
-      "bugfix": "10049",
-      "hotfix": "10048"
+      "bugfix": "10152",
+      "hotfix": "10151"
     }
   },
   "flagged": {
@@ -165,9 +185,9 @@
     "type": "option",
     "name": "FRECUENCY",
     "options": {
-      "ocasional": "10021",
-      "raro": "10022",
-      "siempre": "10020"
+      "ocasional": "10037",
+      "raro": "10038",
+      "siempre": "10036"
     }
   },
   "in_regression_plan": {
@@ -175,8 +195,8 @@
     "type": "option",
     "name": "In Regression Plan (QA)📊",
     "options": {
-      "no": "10030",
-      "yes": "10031"
+      "no": "10229",
+      "yes": "10230"
     }
   },
   "investigation_reason": {
@@ -184,10 +204,10 @@
     "type": "option",
     "name": "Investigation reason",
     "options": {
-      "high_impact_incident": "10063",
-      "non_routine_incident": "10065",
-      "other": "10066",
-      "recurring_incident": "10064"
+      "high_impact_incident": "10105",
+      "non_routine_incident": "10107",
+      "other": "10108",
+      "recurring_incident": "10106"
     }
   },
   "issue_color": {
@@ -218,10 +238,10 @@
     "type": "option",
     "name": "Pending reason",
     "options": {
-      "awaiting_approval": "10201",
-      "more_info_required": "10200",
-      "pending_on_change_request": "10203",
-      "waiting_on_vendor": "10202"
+      "awaiting_approval": "10021",
+      "more_info_required": "10020",
+      "pending_on_change_request": "10023",
+      "waiting_on_vendor": "10022"
     }
   },
   "planned_end": {
@@ -260,18 +280,23 @@
     "type": "option",
     "name": "QA Framework🤖",
     "options": {
-      "cypress": "10099",
-      "cypress_cucumber": "10100",
-      "playwright_javascript": "10105",
-      "playwright_python": "10106",
-      "postman": "10097",
-      "postman_newman": "10098",
-      "selenium_c": "10104",
-      "selenium_java": "10103",
-      "selenium_python": "10101",
-      "selenium_python_behave": "10102",
-      "xray_only": "10096"
+      "cypress": "10088",
+      "cypress_cucumber": "10089",
+      "playwright_javascript": "10094",
+      "playwright_python": "10095",
+      "postman": "10086",
+      "postman_newman": "10087",
+      "selenium_c": "10093",
+      "selenium_java": "10092",
+      "selenium_python": "10090",
+      "selenium_python_behave": "10091",
+      "xray_only": "10085"
     }
+  },
+  "quality_token_usage": {
+    "id": "customfield_10214",
+    "type": "number",
+    "name": "Quality Token Usage (K)"
   },
   "rank": {
     "id": "customfield_10019",
@@ -295,14 +320,14 @@
     "type": "option",
     "name": "Root Cause🐞",
     "options": {
-      "code_error": "10032",
-      "configuration_error": "10033",
-      "data_error": "10039",
-      "infrastructure_error": "10034",
-      "integration_error": "10038",
-      "requirement_error": "10035",
-      "third_party_error": "10037",
-      "working_as_designed": "10036"
+      "code_error": "10024",
+      "configuration_error": "10025",
+      "data_error": "10031",
+      "infrastructure_error": "10026",
+      "integration_error": "10030",
+      "requirement_error": "10027",
+      "third_party_error": "10029",
+      "working_as_designed": "10028"
     }
   },
   "scenario": {
@@ -310,8 +335,8 @@
     "type": "option",
     "name": "SCENARIO",
     "options": {
-      "negativo": "10090",
-      "positivo": "10089"
+      "negativo": "10161",
+      "positivo": "10160"
     }
   },
   "scope": {
@@ -324,11 +349,11 @@
     "type": "option",
     "name": "Severity 🚩",
     "options": {
-      "critica": "10050",
-      "mayor": "10051",
-      "menor": "10053",
-      "moderada": "10052",
-      "trivial": "10054"
+      "critica": "10142",
+      "mayor": "10143",
+      "menor": "10145",
+      "moderada": "10144",
+      "trivial": "10146"
     }
   },
   "source": {
@@ -336,12 +361,12 @@
     "type": "option",
     "name": "Source",
     "options": {
-      "customer": "10079",
-      "email": "10075",
-      "monitoring_systems": "10077",
-      "other": "10080",
-      "phone": "10076",
-      "vendor_technical_advisory": "10078"
+      "customer": "10138",
+      "email": "10134",
+      "monitoring_systems": "10136",
+      "other": "10139",
+      "phone": "10135",
+      "vendor_technical_advisory": "10137"
     }
   },
   "spec_implementation_plan": {
@@ -377,20 +402,6 @@
     "id": "customfield_10035",
     "type": "number",
     "name": "Story Points"
-  },
-  "story_points_estimation": {
-    "id": "customfield_10100",
-    "type": "option",
-    "name": "Story Points Estimation",
-    "options": {
-      "1": "10056",
-      "2": "10057",
-      "3": "10058",
-      "5": "10059",
-      "8": "10060",
-      "13": "10061",
-      "21": "10062"
-    }
   },
   "target_end": {
     "id": "customfield_10023",
@@ -436,11 +447,11 @@
     "type": "option",
     "name": "Test Environment 📦️",
     "options": {
-      "dev": "10169",
-      "production": "10173",
-      "qa": "10170",
-      "staging": "10172",
-      "uat": "10171"
+      "dev": "10220",
+      "production": "10224",
+      "qa": "10221",
+      "staging": "10223",
+      "uat": "10222"
     }
   },
   "test_outline": {
@@ -453,10 +464,10 @@
     "type": "option",
     "name": "Test Status🧪",
     "options": {
-      "blocked": "10047",
-      "failed": "10046",
-      "n_r": "10044",
-      "passed": "10045"
+      "blocked": "10035",
+      "failed": "10034",
+      "n_r": "10032",
+      "passed": "10033"
     }
   },
   "test_strategy": {
@@ -469,8 +480,8 @@
     "type": "option",
     "name": "To Be Automated (QA)🧪",
     "options": {
-      "no": "10029",
-      "yes": "10028"
+      "no": "10141",
+      "yes": "10140"
     }
   },
   "upex_level": {
@@ -478,10 +489,10 @@
     "type": "option",
     "name": "UPEX Level",
     "options": {
-      "l1": "10107",
-      "l2": "10108",
-      "l3": "10109",
-      "l4": "10110"
+      "l1": "10053",
+      "l2": "10054",
+      "l3": "10055",
+      "l4": "10056"
     }
   },
   "urgency": {
@@ -489,10 +500,10 @@
     "type": "option",
     "name": "Urgency",
     "options": {
-      "critical": "10204",
-      "high": "10205",
-      "low": "10207",
-      "medium": "10206"
+      "critical": "10225",
+      "high": "10226",
+      "low": "10228",
+      "medium": "10227"
     }
   },
   "url_de_web": {

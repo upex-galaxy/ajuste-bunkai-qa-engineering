@@ -8,11 +8,13 @@
  * Playwright auto-waits before every action - no wrappers needed.
  */
 
-import type { Page, Request, Response } from '@playwright/test';
+import type { Locator, Page, Request, Response } from '@playwright/test';
 import type { TestContextOptions } from '@TestContext';
 
+import { expect } from '@playwright/test';
 import { TestContext } from '@TestContext';
 import { attachRequestResponseToAllure } from '@utils/allure';
+import { env } from '@variables';
 
 // ============================================
 // Types
@@ -96,6 +98,54 @@ export class UiBase extends TestContext {
     const base = this.baseUrl.replace(/\/$/, '');
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
     return `${base}${cleanPath}`;
+  }
+
+  // ============================================
+  // Credential Helpers
+  // ============================================
+
+  /**
+   * Type a credential without leaving it in the step title or the error log.
+   *
+   * `fill()` writes the value into its step title and error log, which reach the
+   * published report; `evaluate()` writes neither. `env.isCI` refuses the run
+   * while a trace records, because a trace holds the typed value and travels
+   * inside the published report.
+   */
+  async fillSecret(field: Locator, value: string): Promise<void> {
+    await this.refuseTracedCredential();
+    await expect(field).toBeVisible();
+    await expect(field).toBeEditable();
+    await field.evaluate((element, secret) => {
+      if (!(element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement)) {
+        throw new TypeError('fillSecret() needs an input or a textarea');
+      }
+      const prototype = element instanceof HTMLInputElement ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
+      element.focus();
+      // The native setter is what lets a framework-controlled input see the change.
+      Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(element, secret);
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+      element.dispatchEvent(new Event('change', { bubbles: true }));
+    }, value);
+  }
+
+  private async refuseTracedCredential(): Promise<void> {
+    const { tracing } = this.page.context();
+    try {
+      await tracing.start();
+    }
+    catch (error) {
+      if (!String(error).includes('already started')) {
+        throw error;
+      }
+      const message = 'fillSecret() types a credential while a trace records. Add test.use({ trace: \'off\' }) at the top of this spec file.';
+      if (env.isCI) {
+        throw new Error(message);
+      }
+      console.warn(`⚠️ ${message} CI refuses this run.`);
+      return;
+    }
+    await tracing.stop();
   }
 
   // ============================================
